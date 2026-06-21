@@ -111,14 +111,12 @@ export default function App() {
     return TRANSLATIONS[lang][key] || TRANSLATIONS["en"][key] || key;
   };
 
-  // --- AUDIO TEXT NARRATOR ---
+  // --- AUDIO TEXT NARRATOR (Voice-over removed) ---
   const speakHelp = (text: string) => {
     setSpokenHelper(text);
+    // Voice-over audio synthesis has been removed for a silent user experience.
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
-      const sentence = new SpeechSynthesisUtterance(text);
-      sentence.lang = lang === "hi" ? "hi-IN" : lang === "te" ? "te-IN" : "en-US";
-      window.speechSynthesis.speak(sentence);
     }
   };
 
@@ -166,13 +164,7 @@ export default function App() {
         const nextIdx = (currentIdx + 1) % phases.length;
         const nextPhase = phases[nextIdx].name;
 
-        // Micro vocal assist checks
-        if ("speechSynthesis" in window && window.speechSynthesis.speaking === false) {
-          const u = new SpeechSynthesisUtterance(nextPhase);
-          u.volume = 0.35;
-          u.rate = 1.1;
-          window.speechSynthesis.speak(u);
-        }
+        // Custom vocal assist removed for silent breathing exercises.
 
         currentIdx = nextIdx;
         secondsLeft = phases[currentIdx].duration;
@@ -667,7 +659,6 @@ export default function App() {
                   setBreathingRoutine("relax");
                   setBreathingCycles(0);
                   setIsBreathingActive(true);
-                  speakHelp("Activated 4 7 8 relax breathing exercise cycle");
                 }}
                 className={`py-1.5 px-2 rounded-lg transition-all ${breathingRoutine === "relax" ? "bg-teal-600 text-white font-bold shadow-sm" : "hover:bg-white/50"
                   }`}
@@ -680,7 +671,6 @@ export default function App() {
                   setBreathingRoutine("box");
                   setBreathingCycles(0);
                   setIsBreathingActive(true);
-                  speakHelp("Activated box breathing exercise cycle");
                 }}
                 className={`py-1.5 px-2 rounded-lg transition-all ${breathingRoutine === "box" ? "bg-teal-600 text-white font-bold shadow-sm" : "hover:bg-white/50"
                   }`}
@@ -693,7 +683,6 @@ export default function App() {
                   setBreathingRoutine("equal");
                   setBreathingCycles(0);
                   setIsBreathingActive(true);
-                  speakHelp("Activated equal flow deep breathing cycle");
                 }}
                 className={`py-1.5 px-2 rounded-lg transition-all ${breathingRoutine === "equal" ? "bg-teal-600 text-white font-bold shadow-sm" : "hover:bg-white/50"
                   }`}
@@ -758,7 +747,6 @@ export default function App() {
                 <button
                   onClick={() => {
                     setIsBreathingActive(!isBreathingActive);
-                    speakHelp(isBreathingActive ? "Paused breathing pacer" : "Resumed breathing pacer");
                   }}
                   className={`px-3 py-1.5 rounded-lg font-bold transition-all text-xs ${isBreathingActive
                     ? "bg-slate-200 hover:bg-slate-300 text-slate-800"
@@ -771,7 +759,6 @@ export default function App() {
                   onClick={() => {
                     setBreathingCycles(0);
                     setBreathingProgress(0);
-                    speakHelp("Reset breathing rounds completed counter");
                   }}
                   className="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 transition"
                 >
