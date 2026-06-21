@@ -1,0 +1,6 @@
+{
+  "name": "Pulmonology Portfolio & Clinic Website",
+  "description": "A premium, compassionate, and highly interactive clinic website and portfolio for specialist pulmonologist care, featuring online booking, symptom analysis, and full interactive patient tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
